@@ -2,59 +2,35 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>CSSPilot</title>
-
     <link rel="stylesheet" href="popup.css">
-
 </head>
 
 <body>
 
     <div class="container">
 
-        <header>
+        <h2>CSSPilot</h2>
 
-            <h1>CSSPilot</h1>
+        <hr>
 
-            <p>Customize Any Website</p>
+        <p>
+            <strong>Website:</strong><br>
+            <span id="current-site">Loading...</span>
+        </p>
 
-        </header>
+        <br>
 
-        <section class="card">
+        <p>
+            <strong>Saved Profile:</strong><br>
+            <span id="profile-status">Checking...</span>
+        </p>
 
-            <span class="label">
-                Current Website
-            </span>
-
-            <div id="current-site">
-                Loading...
-            </div>
-
-        </section>
-
-        <section class="card">
-
-            <span class="label">
-                Status
-            </span>
-
-            <div class="status active">
-
-                ● Active
-
-            </div>
-
-        </section>
+        <br>
 
         <button id="dashboard-button">
-
             Open Dashboard
-
         </button>
 
     </div>

@@ -15,23 +15,16 @@ const currentSite = {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
-    switch (message.type) {
+    if (message.type === "GET_CURRENT_SITE") {
 
-        case "GET_CURRENT_SITE":
-
-            sendResponse({
-                success: true,
-                data: currentSite
-            });
-
-            break;
-
-        default:
-
-            sendResponse({
-                success: false,
-                message: "Unknown message."
-            });
+        sendResponse({
+            success: true,
+            data: {
+                hostname: location.hostname,
+                url: location.href,
+                title: document.title
+            }
+        });
 
     }
 

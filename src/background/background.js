@@ -10,16 +10,20 @@ console.log("Version: 2.0.0");
 console.log("=================================");
 
 chrome.runtime.onInstalled.addListener((details) => {
+
     console.log("Extension Installed");
 
     console.log({
         reason: details.reason,
         previousVersion: details.previousVersion ?? null
     });
+
 });
 
 chrome.runtime.onStartup.addListener(() => {
+
     console.log("Browser Startup");
+
 });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -36,4 +40,5 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     });
 
     return true;
+
 });
