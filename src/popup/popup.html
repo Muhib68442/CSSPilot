@@ -2,53 +2,110 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CSSPilot</title>
+
     <link rel="stylesheet" href="popup.css">
+
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="app">
 
-        <h2>CSSPilot</h2>
+        <header>
 
-        <hr>
+            <h1>CSSPilot</h1>
 
-        <p>
-            <strong>Website:</strong><br>
-            <span id="current-site">Loading...</span>
-        </p>
+            <span id="current-site">
+                Loading...
+            </span>
 
-        <br>
+        </header>
 
-        <p>
-            <strong>Saved Profile:</strong><br>
-            <span id="profile-status">Checking...</span>
-        </p>
+        <section class="toolbar">
 
-        <hr>
+            <button id="test-button">
+                🧪 Test
+            </button>
 
-        <p>
-            <strong>CSS Snippets:</strong><br>
-            <span id="css-count">0</span>
-        </p>
+            <button id="new-css-button">
+                ➕ New CSS
+            </button>
 
-        <div id="css-list">
+            <button id="dashboard-button">
+                ⚙ Dashboard
+            </button>
 
-        </div>
+        </section>
 
-        <br>
+        <section class="list-section">
 
-        <button id="add-css-button">
-            Add Dummy CSS
-        </button>
+            <div class="section-title">
 
-        <br>
+                CSS Snippets
 
-        <button id="dashboard-button">
-            Open Dashboard
-        </button>
+                <span id="css-count">0</span>
+
+            </div>
+
+            <div id="css-list">
+
+                <div class="empty">
+
+                    No CSS Snippets
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="editor">
+
+            <div class="section-title">
+
+                Editor
+
+            </div>
+
+            <label>
+
+                Name
+
+            </label>
+
+            <input id="css-name" type="text" placeholder="Dark Theme">
+
+            <label>
+
+                CSS
+
+            </label>
+
+            <textarea id="css-content" placeholder="body{ background:red; }"></textarea>
+
+            <div class="editor-actions">
+
+                <button id="save-css-button">
+
+                    💾 Save
+
+                </button>
+
+                <button id="delete-css-button">
+
+                    🗑 Delete
+
+                </button>
+
+            </div>
+
+        </section>
 
     </div>
 

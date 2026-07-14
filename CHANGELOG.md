@@ -32,3 +32,13 @@
 
 - Popup now displays current website
 - Popup displays profile status (Created / Existing)
+
+## v0.1.2
+
+### Added
+
+- Live CSS injection
+- Automatic CSS refresh
+- Per-site CSS snippet management
+- CSS enable/disable support
+- Dynamic style tag injection
