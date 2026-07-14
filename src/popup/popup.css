@@ -109,3 +109,26 @@ button{
     font-size:14px;
 
 }
+
+
+#css-list{
+
+    margin-top:10px;
+
+}
+
+.css-item{
+
+    padding:8px;
+
+    border:1px solid #ddd;
+
+    border-radius:6px;
+
+    margin-bottom:8px;
+
+    cursor:pointer;
+
+    background:#fff;
+
+}
