@@ -42,3 +42,54 @@
 - Per-site CSS snippet management
 - CSS enable/disable support
 - Dynamic style tag injection
+
+
+## v0.1.3
+
+### Changed
+
+- Completely redesigned popup interface
+- Added toolbar section
+- Added CSS editor layout
+- Added snippet list container
+- Improved popup styling
+- Prepared UI for CRUD operations
+
+# Changelog
+
+## v0.2.0-alpha
+
+### ✨ Added
+
+- Website profile detection
+- Per-site storage
+- CSS snippet management
+- Live CSS injection
+- Live CSS toggle (Enable / Disable)
+- CSS snippet editor
+- New CSS creation
+- CSS editing
+- CSS deletion
+- Visual Test button
+- Popup redesign
+
+### 🎨 Improved
+
+- Cleaner popup interface
+- Better snippet rendering
+- Editor section
+- Toolbar actions
+- Selected snippet support
+
+### 🔧 Changed
+
+- Reworked popup architecture
+- Simplified storage flow
+- Improved rendering logic
+
+### 🐞 Fixed
+
+- Popup loading issues
+- Profile loading bug
+- UI rendering issues
+- CSS refresh after save

@@ -115,6 +115,31 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
             break;
 
+        case "VISUAL_TEST":
+
+            if (message.enabled) {
+
+                injectCSS(
+                    "__visual_test__",
+                    `
+            *{
+                color:red !important;
+            }
+            `
+                );
+
+            } else {
+
+                removeCSS("__visual_test__");
+
+            }
+
+            sendResponse({
+                success: true
+            });
+
+            break;
+
         default:
 
             sendResponse({

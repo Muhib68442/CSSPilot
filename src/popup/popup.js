@@ -1,20 +1,39 @@
-console.log("Popup Loaded");
+/**
+ * ==========================================
+ * CSSPilot Popup
+ * Part A - State + Init + Render
+ * ==========================================
+ */
 
 let currentHostname = "";
+let currentProfile = null;
+let selectedCSSId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
 
     document
         .getElementById("dashboard-button")
-        .addEventListener("click", () => {
+        ?.addEventListener("click", () => {
 
             chrome.runtime.openOptionsPage();
 
         });
 
     document
-        .getElementById("add-css-button")
-        .addEventListener("click", addDummyCSS);
+        .getElementById("new-css-button")
+        ?.addEventListener("click", createNewCSS);
+
+    document
+        .getElementById("save-css-button")
+        ?.addEventListener("click", saveSelectedCSS);
+
+    document
+        .getElementById("delete-css-button")
+        ?.addEventListener("click", deleteSelectedCSS);
+
+    document
+        .getElementById("test-button")
+        ?.addEventListener("click", runVisualTest);
 
     init();
 
@@ -22,51 +41,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function init() {
 
-    try {
+    const [tab] = await chrome.tabs.query({
+        active: true,
+        currentWindow: true
+    });
 
-        const [tab] = await chrome.tabs.query({
-            active: true,
-            currentWindow: true
-        });
+    if (!tab) return;
 
-        const response = await chrome.tabs.sendMessage(tab.id, {
-            type: "GET_CURRENT_SITE"
-        });
+    const response = await chrome.tabs.sendMessage(tab.id, {
+        type: "GET_CURRENT_SITE"
+    });
 
-        currentHostname = response.data.hostname;
+    currentHostname = response.data.hostname;
 
-        document.getElementById("current-site").textContent = currentHostname;
+    document.getElementById("current-site").textContent = currentHostname;
 
-        chrome.storage.local.get("sites", (result) => {
+    ensureProfile();
 
-            let sites = result.sites || {};
+}
 
-            if (!sites[currentHostname]) {
+function ensureProfile() {
 
-                sites[currentHostname] = {
-                    enabled: true,
-                    css: [],
-                    javascript: [],
-                    createdAt: Date.now()
-                };
+    chrome.storage.local.get("sites", (result) => {
 
-                chrome.storage.local.set({ sites }, () => {
-                    loadProfile();
-                });
+        const sites = result.sites || {};
 
-            } else {
+        if (!sites[currentHostname]) {
 
-                loadProfile();
+            sites[currentHostname] = {
+                enabled: true,
+                css: [],
+                javascript: [],
+                createdAt: Date.now()
+            };
 
-            }
+            chrome.storage.local.set({ sites }, loadProfile);
 
-        });
+            return;
 
-    } catch (error) {
+        }
 
-        console.error(error);
+        loadProfile();
 
-    }
+    });
 
 }
 
@@ -76,36 +93,64 @@ function loadProfile() {
 
         const sites = result.sites || {};
 
-        const profile = sites[currentHostname];
+        currentProfile = sites[currentHostname];
 
-        document.getElementById("profile-status").textContent = "Existing";
+        if (!currentProfile)
+            return;
 
         document.getElementById("css-count").textContent =
-            profile.css.length;
+            currentProfile.css.length;
 
-        renderCSSList(profile.css);
+        renderCSSList();
 
     });
 
 }
-function renderCSSList(cssArray) {
+
+function renderCSSList() {
 
     const list = document.getElementById("css-list");
 
     list.innerHTML = "";
 
-    cssArray.forEach((item) => {
+    if (currentProfile.css.length === 0) {
+
+        list.innerHTML = `
+            <div class="empty">
+                No CSS Snippets
+            </div>
+        `;
+
+        clearEditor();
+
+        return;
+
+    }
+
+    currentProfile.css.forEach((item) => {
 
         const div = document.createElement("div");
 
         div.className = "css-item";
 
-        div.textContent =
-            (item.enabled ? "🟢 " : "⚫ ") + item.name;
+        if (item.id === selectedCSSId) {
+
+            div.style.borderColor = "#2d7ef7";
+            div.style.background = "#eef5ff";
+
+        }
+
+        div.innerHTML = `
+            <strong>${item.enabled ? "🟢" : "⚫"} ${item.name}</strong>
+        `;
 
         div.addEventListener("click", () => {
 
-            toggleCSS(item.id);
+            selectedCSSId = item.id;
+
+            fillEditor(item);
+
+            renderCSSList();
 
         });
 
@@ -114,6 +159,305 @@ function renderCSSList(cssArray) {
     });
 
 }
+
+function fillEditor(item) {
+
+    document.getElementById("css-name").value =
+        item.name;
+
+    document.getElementById("css-content").value =
+        item.content;
+
+}
+
+function clearEditor() {
+
+    selectedCSSId = null;
+
+    document.getElementById("css-name").value = "";
+
+    document.getElementById("css-content").value = "";
+
+}
+
+function loadProfile() {
+
+    chrome.storage.local.get("sites", (result) => {
+
+        const sites = result.sites || {};
+
+        currentProfile = sites[currentHostname];
+
+        if (!currentProfile) return;
+
+        document.getElementById("css-count").textContent =
+            currentProfile.css.length;
+
+        renderCSSList();
+
+    });
+
+}
+
+// B 
+/**
+ * ==========================================
+ * Part B - CRUD
+ * ==========================================
+ */
+
+function createNewCSS() {
+
+    selectedCSSId = null;
+
+    clearEditor();
+
+    document.getElementById("css-name").focus();
+
+}
+
+function saveSelectedCSS() {
+
+    const name = document.getElementById("css-name").value.trim();
+
+    const content = document.getElementById("css-content").value;
+
+    if (!name) {
+
+        alert("Please enter a CSS name.");
+
+        return;
+
+    }
+
+    chrome.storage.local.get("sites", (result) => {
+
+        const sites = result.sites || {};
+
+        const profile = sites[currentHostname];
+
+        if (!profile)
+            return;
+
+        /**
+         * EDIT
+         */
+        if (selectedCSSId) {
+
+            const css = profile.css.find(item => item.id === selectedCSSId);
+
+            if (!css)
+                return;
+
+            css.name = name;
+
+            css.content = content;
+
+        }
+
+        /**
+         * CREATE
+         */
+        else {
+
+            const css = {
+
+                id: Date.now(),
+
+                name,
+
+                content,
+
+                enabled: true,
+
+                createdAt: Date.now(),
+
+                updatedAt: Date.now()
+
+            };
+
+            profile.css.push(css);
+
+            selectedCSSId = css.id;
+
+        }
+
+        chrome.storage.local.set({ sites }, () => {
+
+            loadProfile();
+
+            refreshContentScript();
+
+        });
+
+    });
+
+}
+
+function deleteSelectedCSS() {
+
+    if (!selectedCSSId)
+        return;
+
+    if (!confirm("Delete this CSS snippet?"))
+        return;
+
+    chrome.storage.local.get("sites", (result) => {
+
+        const sites = result.sites || {};
+
+        const profile = sites[currentHostname];
+
+        if (!profile)
+            return;
+
+        profile.css = profile.css.filter(item => {
+
+            return item.id !== selectedCSSId;
+
+        });
+
+        selectedCSSId = null;
+
+        chrome.storage.local.set({ sites }, () => {
+
+            loadProfile();
+
+            clearEditor();
+
+            refreshContentScript();
+
+        });
+
+    });
+
+}
+
+async function refreshContentScript() {
+
+    const [tab] = await chrome.tabs.query({
+
+        active: true,
+
+        currentWindow: true
+
+    });
+
+    if (!tab)
+        return;
+
+    chrome.tabs.sendMessage(tab.id, {
+
+        type: "REFRESH_CSS"
+
+    });
+
+}
+
+function renderCSSList() {
+
+    const list = document.getElementById("css-list");
+
+    list.innerHTML = "";
+
+    if (!currentProfile || currentProfile.css.length === 0) {
+
+        list.innerHTML = `
+            <div class="empty">
+                No CSS Snippets
+            </div>
+        `;
+
+        return;
+
+    }
+
+    currentProfile.css.forEach((item) => {
+
+        const row = document.createElement("div");
+
+        row.className = "css-item";
+
+        if (item.id === selectedCSSId) {
+
+            row.style.borderColor = "#2d7ef7";
+            row.style.background = "#eef5ff";
+
+        }
+
+        const title = document.createElement("div");
+
+        title.innerHTML = `
+            <strong>${item.enabled ? "🟢" : "⚫"} ${item.name}</strong>
+        `;
+
+        title.style.cursor = "pointer";
+
+        title.onclick = () => {
+
+            selectedCSSId = item.id;
+
+            fillEditor(item);
+
+            renderCSSList();
+
+        };
+
+        const actions = document.createElement("div");
+
+        actions.style.marginTop = "8px";
+
+        const toggle = document.createElement("button");
+        toggle.textContent = item.enabled ? "Disable" : "Enable";
+
+        toggle.onclick = (e) => {
+
+            e.stopPropagation();
+
+            toggleCSS(item.id);
+
+        };
+
+        actions.appendChild(toggle);
+
+        row.appendChild(title);
+
+        row.appendChild(actions);
+
+        list.appendChild(row);
+
+    });
+
+}
+
+let testEnabled = false;
+
+async function runVisualTest() {
+
+    testEnabled = !testEnabled;
+
+    const [tab] = await chrome.tabs.query({
+
+        active: true,
+
+        currentWindow: true
+
+    });
+
+    if (!tab)
+        return;
+
+    chrome.tabs.sendMessage(tab.id, {
+
+        type: "VISUAL_TEST",
+
+        enabled: testEnabled
+
+    });
+
+}
+
+
 function addDummyCSS() {
 
     chrome.storage.local.get("sites", (result) => {
@@ -181,6 +525,7 @@ function toggleCSS(cssId) {
             });
 
             loadProfile();
+            refreshContentScript();
 
         });
 
