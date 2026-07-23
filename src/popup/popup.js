@@ -532,3 +532,7 @@ function toggleCSS(cssId) {
     });
 
 }
+
+document.getElementById("export-site-btn").addEventListener("click", function () {
+    exportCurrentSite(currentHostname);
+});
