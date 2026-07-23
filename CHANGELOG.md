@@ -93,3 +93,23 @@
 - Profile loading bug
 - UI rendering issues
 - CSS refresh after save
+
+## v1.0.3
+
+### Added
+
+- Site profile export
+- JSON backup generation
+- Automatic download
+- Backup metadata (app, version, hostname, exportedAt)
+- Site profile export as JSON
+- Site profile import from JSON
+- Backup validation
+- Automatic profile restore
+- Hidden file picker for import
+
+### Improved
+
+- Redesigned popup action panel
+- Grouped actions into Quick Actions and Backup
+- Improved popup button layout and UX

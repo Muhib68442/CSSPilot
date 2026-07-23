@@ -533,6 +533,33 @@ function toggleCSS(cssId) {
 
 }
 
+// EXPORT
 document.getElementById("export-site-btn").addEventListener("click", function () {
     exportCurrentSite(currentHostname);
+});
+
+// IMPORT 
+const importButton = document.getElementById("import-site-btn");
+const importFile = document.getElementById("import-file");
+
+importButton.addEventListener("click", function () {
+    importFile.click();
+});
+
+importFile.addEventListener("change", async function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+
+        return;
+
+    }
+
+    await importCurrentSite(file);
+
+    loadProfile();
+
+    this.value = "";
+
 });

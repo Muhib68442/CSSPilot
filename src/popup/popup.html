@@ -27,23 +27,53 @@
 
         </header>
 
-        <section class="toolbar">
+        <section class="action-panel">
 
-            <button id="test-button">
-                🧪 Test
-            </button>
+            <div class="action-group">
 
-            <button id="new-css-button">
-                ➕ New CSS
-            </button>
+                <div class="group-title">
+                    Quick Actions
+                </div>
 
-            <button id="dashboard-button">
-                ⚙ Dashboard
-            </button>
+                <div class="button-grid">
 
-            <button id="export-site-btn" class="primary-btn">
-                ⬇ Export Site
-            </button>
+                    <button id="new-css-button" class="primary-btn">
+                        ➕ New CSS
+                    </button>
+
+                    <button id="test-button">
+                        🧪 Test
+                    </button>
+
+                    <button id="dashboard-button">
+                        ⚙ Dashboard
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="action-group">
+
+                <div class="group-title">
+                    Backup
+                </div>
+
+                <div class="button-grid">
+
+                    <button id="export-site-btn">
+                        ⬇ Export
+                    </button>
+
+                    <button id="import-site-btn">
+                        ⬆ Import
+                    </button>
+
+                </div>
+
+                <input type="file" id="import-file" accept=".json" hidden>
+
+            </div>
 
         </section>
 
@@ -114,6 +144,7 @@
     </div>
 
     <script src="../utils/export.js"></script>
+    <script src="../utils/import.js"></script>
     <script src="popup.js"></script>
 
 </body>
