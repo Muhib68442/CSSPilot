@@ -1,40 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSSPilot Dashboard</title>
-
     <link rel="stylesheet" href="options.css">
-
 </head>
-
 <body>
-
-    <div class="container">
-
-        <h1>CSSPilot Dashboard</h1>
-
-        <p>
-
-            Welcome to CSSPilot.
-
-        </p>
-
-        <hr>
-
-        <p>
-
-            Dashboard development starts in future milestones.
-
-        </p>
-
+    <div class="dashboard">
+        <header class="header">
+            <div class="header-left">
+                <span class="logo">CSSPilot</span>
+                <span class="version-badge">v1.1.0</span>
+            </div>
+            <div class="header-center">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="search" class="search-input" placeholder="Search snippets, sites..." aria-label="Search">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" aria-label="Settings" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        <div class="layout">
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a class="nav-item active" href="#" aria-current="page">
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a class="nav-item" href="#">
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        </svg>
+                        Sites
+                    </a>
+                    <a class="nav-item" href="#">
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        Library
+                    </a>
+                    <a class="nav-item" href="#">
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Backups
+                    </a>
+                    <a class="nav-item" href="#">
+                        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+                <div class="sidebar-footer">CSSPilot v1.1.0</div>
+            </aside>
+            <main class="content">
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Overview</h2>
+                    </div>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-icon stat-card-icon--sites">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card-body">
+                                <span class="stat-card-value">12</span>
+                                <span class="stat-card-label">Total Sites</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-icon stat-card-icon--css">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"/>
+                                    <polyline points="8 6 2 12 8 18"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card-body">
+                                <span class="stat-card-value">24</span>
+                                <span class="stat-card-label">CSS Snippets</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-icon stat-card-icon--js">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+                                    <line x1="12" y1="22" x2="12" y2="15.5"/>
+                                    <polyline points="22 8.5 12 15.5 2 8.5"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card-body">
+                                <span class="stat-card-value">8</span>
+                                <span class="stat-card-label">JavaScript Snippets</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-icon stat-card-icon--active">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card-body">
+                                <span class="stat-card-value">15</span>
+                                <span class="stat-card-label">Active Snippets</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Sites</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Site</th>
+                                    <th class="col-num">CSS</th>
+                                    <th class="col-num">JS</th>
+                                    <th>Status</th>
+                                    <th class="col-action">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="col-site">
+                                        <span class="site-domain">google.com</span>
+                                    </td>
+                                    <td class="col-num">2</td>
+                                    <td class="col-num">1</td>
+                                    <td><span class="badge badge--active">Active</span></td>
+                                    <td class="col-action">
+                                        <button class="btn btn-sm">Edit</button>
+                                        <button class="btn btn-sm btn--danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-site">
+                                        <span class="site-domain">github.com</span>
+                                    </td>
+                                    <td class="col-num">3</td>
+                                    <td class="col-num">2</td>
+                                    <td><span class="badge badge--active">Active</span></td>
+                                    <td class="col-action">
+                                        <button class="btn btn-sm">Edit</button>
+                                        <button class="btn btn-sm btn--danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-site">
+                                        <span class="site-domain">reddit.com</span>
+                                    </td>
+                                    <td class="col-num">1</td>
+                                    <td class="col-num">0</td>
+                                    <td><span class="badge badge--inactive">Inactive</span></td>
+                                    <td class="col-action">
+                                        <button class="btn btn-sm">Edit</button>
+                                        <button class="btn btn-sm btn--danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-site">
+                                        <span class="site-domain">youtube.com</span>
+                                    </td>
+                                    <td class="col-num">4</td>
+                                    <td class="col-num">1</td>
+                                    <td><span class="badge badge--active">Active</span></td>
+                                    <td class="col-action">
+                                        <button class="btn btn-sm">Edit</button>
+                                        <button class="btn btn-sm btn--danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-site">
+                                        <span class="site-domain">stackoverflow.com</span>
+                                    </td>
+                                    <td class="col-num">0</td>
+                                    <td class="col-num">1</td>
+                                    <td><span class="badge badge--active">Active</span></td>
+                                    <td class="col-action">
+                                        <button class="btn btn-sm">Edit</button>
+                                        <button class="btn btn-sm btn--danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Activity</h2>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker timeline-marker--import"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-title">Imported Backup</span>
+                                <span class="timeline-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker timeline-marker--create"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-title">Created CSS Snippet</span>
+                                <span class="timeline-time">Yesterday</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker timeline-marker--enable"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-title">Enabled Sidebar Theme</span>
+                                <span class="timeline-time">2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-marker timeline-marker--delete"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-title">Deleted Snippet</span>
+                                <span class="timeline-time">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
-
     <script src="options.js"></script>
-
 </body>
-
 </html>
