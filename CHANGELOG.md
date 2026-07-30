@@ -113,3 +113,15 @@
 - Redesigned popup action panel
 - Grouped actions into Quick Actions and Backup
 - Improved popup button layout and UX
+
+## v1.1.0
+
+### Added
+
+- Dashboard foundation
+- Management interface
+- Sidebar navigation
+- Overview statistic cards
+- Recent sites table
+- Recent activity panel
+- Reusable dashboard layout
